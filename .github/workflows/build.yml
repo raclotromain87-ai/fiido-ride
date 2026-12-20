@@ -14,10 +14,11 @@ jobs:
 
       - name: Generate Xcode Project & Build
         run: |
+          touch .env
           cd ios-app
           touch Local.xcconfig
           xcodegen generate
-          xcodebuild -project FiidoRide.xcodeproj -scheme FiidoRide -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+          xcodebuild -project FiidoRide.xcodeproj -scheme FiidoRide -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
 
       - name: Package IPA
         run: |
