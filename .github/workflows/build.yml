@@ -12,14 +12,15 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Generate Xcode Project & Build
+      - name: Fix color & Build
         run: |
           set -o pipefail
+          sed -i '' 's/neonGreen/green/g' ios-app/FiidoRide/Views/RideView.swift
           touch .env
           cd ios-app
           touch Local.xcconfig
           xcodegen generate
-          xcodebuild -project FiidoRide.xcodeproj -scheme FiidoRide -configuration Release -sdk iphoneos -derivedDataPath build DEVELOPMENT_TEAM="" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO | grep -E "error:"
+          xcodebuild -project FiidoRide.xcodeproj -scheme FiidoRide -configuration Release -sdk iphoneos -derivedDataPath build DEVELOPMENT_TEAM="" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO | grep -E "error:|SUCCEEDED"
 
       - name: Package IPA
         run: |
